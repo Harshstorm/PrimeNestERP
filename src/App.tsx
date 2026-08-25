@@ -111,21 +111,32 @@ function App() {
   };
 
   return (
-    <main className="app-shell">
-      <section className="content-wrap">
+    <div className="app-shell">
+      <aside className="sidebar">
+        <div className="sidebar-brand">
+          <img src="/logo.png" alt="" className="sidebar-logo" />
+          <span>PrimeNest</span>
+        </div>
+        <nav className="sidebar-nav" aria-label="Primary">
+          <a className="nav-item nav-item-active" href="#">
+            <span className="nav-dot" aria-hidden="true" />
+            Employees
+          </a>
+        </nav>
+        <div
+          className="sidebar-stat"
+          aria-label={`${employees.length} employees`}
+        >
+          <strong>{employees.length}</strong>
+          <span>{employees.length === 1 ? "employee" : "employees"}</span>
+        </div>
+      </aside>
+
+      <main className="content-wrap">
         <header className="page-header">
-          <div>
-            <p className="eyebrow">People directory</p>
-            <h1>Employees</h1>
-            <p className="intro">Keep your team roster current in one place.</p>
-          </div>
-          <div
-            className="employee-count"
-            aria-label={`${employees.length} employees`}
-          >
-            <strong>{employees.length}</strong>
-            <span>{employees.length === 1 ? "employee" : "employees"}</span>
-          </div>
+          <p className="eyebrow">People directory</p>
+          <h1>Employees</h1>
+          <p className="intro">Keep your team roster current in one place.</p>
         </header>
 
         <section className="panel form-panel" aria-labelledby="form-title">
@@ -249,8 +260,8 @@ function App() {
             </div>
           )}
         </section>
-      </section>
-    </main>
+      </main>
+    </div>
   );
 }
 
